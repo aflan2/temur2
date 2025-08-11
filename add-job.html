@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ish e'lonini qo'shish</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #ffffff, #ffffff);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: rgba(30, 31, 32, 0.884);
+      backdrop-filter: blur(10px);
+      padding: 30px;
+      border-radius: 15px;
+      width: 400px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: rgb(255, 255, 255);
+      font-size: 22px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+      height: 80px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .buttons button {
+      width: 48%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .buttons .add {
+      background: #5194f8;
+      color: rgb(0, 0, 0);
+    }
+
+    .buttons .cancel {
+      background: rgb(78, 182, 241);
+      color: #050505;
+    }
+
+    .buttons button:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Yangi ish e’lonini qo'shish</h2>
+    <input type="text" placeholder="Masalan: Frontend Developer">
+    <input type="text" placeholder="Masalan: NexaSoft">
+    <input type="text" placeholder="Masalan: Buxoro, Uzbekistan">
+    <input type="text" placeholder="IT">
+    <input type="text" placeholder="To'liq vaqt">
+    <input type="text" placeholder="Masalan: $700 - $1000">
+    <textarea placeholder="Masalan: JavaScript, React tajribasi..."></textarea>
+    <div class="buttons">
+      <button class="add">Qo'shish</button>
+      <button class="cancel">Bekor qilish</button>
+    </div>
+  </div>
+  
+</body>
+</html>

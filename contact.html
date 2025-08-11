@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biz bilan bog'laning</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #ffffff;
+            margin: 0;
+            padding: 20px;
+            color: #333333;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            color: #000000;
+        }
+        
+        h2 {
+            font-size: 22px;
+            font-weight: bold;
+            margin: 30px 0 20px 0;
+            color: #000000;
+            border-top: 1px solid #e0e0e0;
+            padding-top: 20px;
+        }
+        
+        .contact-form {
+            margin-bottom: 40px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dddddd;
+            border-radius: 4px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #3367d6;
+        }
+        
+        .contact-info {
+            margin-top: 30px;
+        }
+        
+        .contact-info p {
+            margin: 8px 0;
+        }
+        
+        .location {
+            margin: 20px 0;
+        }
+        
+        .location-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .map-link {
+            color: #4285f4;
+            text-decoration: none;
+        }
+        
+        .footer-links {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666666;
+        }
+        
+        .footer-links a {
+            color: #666666;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <h1>Biz bilan bog'laning</h1>
+    
+    <div class="contact-form">
+        <div class="form-group">
+            <input type="text" placeholder="Ism Familiya" required>
+        </div>
+        
+        <div class="form-group">
+            <input type="email" placeholder="Email" required>
+        </div>
+        
+        <div class="form-group">
+            <textarea placeholder="Xabar" required></textarea>
+        </div>
+        
+        <button type="submit">Yuborish</button>
+    </div>
+    
+    <div class="divider"></div>
+    
+    <h2>Aloqa ma'lumotlari</h2>
+    
+    <div class="contact-info">
+        <p><strong>Email:</strong> contact@jobly.uz</p>
+        <p><strong>Telefon:</strong> +998 88 321 12 00</p>
+    </div>
+    
+    <div class="location">
+        <div class="location-title">navaiy</div>
+
+    <script>
+        document.querySelector('button').addEventListener('click', function() {
+            const name = document.querySelector('input[type="text"]').value;
+            const email = document.querySelector('input[type="email"]').value;
+            const message = document.querySelector('textarea').value;
+            
+            if (name && email && message) {
+                alert('Xabaringiz yuborildi Tez orada siz bilan bog\'lanamiz.');
+                document.querySelector('form').reset();
+            } else {
+                alert('toldiring');
+            }
+        });
+    </script>
+</body>
+</html>

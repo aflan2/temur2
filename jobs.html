@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barcha ishlar</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        
+        h2 {
+            margin: 25px 0 15px 0;
+            color: #2c3e50;
+            font-size: 22px;
+        }
+        
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+        
+        .job-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .job-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        
+        .job-details {
+            margin-bottom: 15px;
+        }
+        
+        .job-details p {
+            margin: 5px 0;
+            color: #555;
+        }
+        
+        .divider {
+            height: 1px;
+            background-color: #eee;
+            margin: 15px 0;
+        }
+        
+        .apply-btn {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+        
+        .apply-btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .spacer {
+            height: 40px;
+            background-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Barcha ishlar</h1>
+        
+        <div class="jobs-grid">
+            <!-- Grafik Dizayner -->
+            <div class="job-card">
+                <h2 class="job-title">Grafik Dizayner</h2>
+                <div class="job-details">
+                    <p><strong>Kompaniya:</strong> CreativePro</p>
+                    <p><strong>Manzil:</strong> Samarqand</p>
+                    <p><strong>Soha:</strong> IT</p>
+                    <p><strong>Ish turi:</strong> To'liq ish kuni</p>
+                </div>
+                <div class="divider"></div>
+                <a href="#" class="apply-btn">Ariza yuborish →</a>
+            </div>
+            
+            <!-- Back-end Developer -->
+            <div class="job-card">
+                <h2 class="job-title">Back-end Developer</h2>
+                <div class="job-details">
+                    <p><strong>Kompaniya:</strong> DevHub</p>
+                    <p><strong>Manzil:</strong> Toshkent</p>
+                    <p><strong>Soha:</strong> IT</p>
+                    <p><strong>Ish turi:</strong> Masofaviy</p>
+                </div>
+                <div class="divider"></div>
+                <a href="#" class="apply-btn">Ariza yuborish →</a>
+            </div>
+            
+            <!-- Barista -->
+            <div class="job-card">
+                <h2 class="job-title">Barista</h2>
+                <div class="job-details">
+                    <p><strong>Kompaniya:</strong> Coffee Time</p>
+                    <p><strong>Manzil:</strong> Toshkent</p>
+                    <p><strong>Soha:</strong> Xizmat ko'rsatish</p>
+                    <p><strong>Ish turi:</strong> Yarim stavka</p>
+                </div>
+                <div class="divider"></div>
+                <a href="#" class="apply-btn">Ariza yuborish →</a>
+            </div>
+            
+            <!-- Spacer (Kofish) -->
+            <div class="spacer"></div>
+            
+            <!-- Fizika O'qituvchisi -->
+            <div class="job-card">
+                <h2 class="job-title">Fizika O'qituvchisi</h2>
+                <div class="job-details">
+                    <p><strong>Kompaniya:</strong> EduCenter</p>
+                    <p><strong>Manzil:</strong> Namangan</p>
+                    <p><strong>Soha:</strong> Ta'lim</p>
+                    <p><strong>Ish turi:</strong> Yarim stavka</p>
+                </div>
+                <div class="divider"></div>
+                <a href="#" class="apply-btn">Ariza yuborish →</a>
+            </div>
+            
+            <!-- Mobil Ilova Dizayneri -->
+            <div class="job-card">
+                <h2 class="job-title">Mobil Ilova Dizayneri</h2>
+                <div class="job-details">
+                    <p><strong>Kompaniya:</strong> InnovateApps</p>
+                    <p><strong>Manzil:</strong> Masofaviy</p>
+                    <p><strong>Soha:</strong> IT</p>
+                    <p><strong>Ish turi:</strong> Frilans</p>
+                </div>
+                <div class="divider"></div>
+                <a href="#" class="apply-btn">Ariza yuborish →</a>
+            </div>
+            
+            <!-- Spacer (Kofish) -->
+            <div class="spacer"></div>
+            
+            <!-- Shifokor (Pediatr) -->
+            <div class="job-card">
+                <h2 class="job-title">Shifokor (Pediatr)</h2>
+                <div class="job-details">
+                    <p><strong>Kompaniya:</strong> Salomatlik Clinic</p>
+                    <p><strong>Manzil:</strong> Buxoro</p>
+                    <p><strong>Soha:</strong> Tibbiyot</p>
+                    <p><strong>Ish turi:</strong> To'liq ish kuni</p>
+                </div>
+                <div class="divider"></div>
+                <a href="#" class="apply-btn">Ariza yuborish →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jobly | Ish topishdagi birinchi qadamingiz</title>
+  <script type="text/javascript" nonce="13c76b62e7d94c8394d37e1a1e7"
+    src="//local.adguard.org?ts=1754277471920&amp;type=content-script&amp;dmn=fazliddin-011.github.io&amp;pth=%2Fjos%2Findex.html&amp;app=chrome.exe&amp;css=3&amp;js=1&amp;rel=1&amp;rji=1&amp;sbe=1"></script>
+  <script type="text/javascript" nonce="13c76b62e7d94c8394d37e1a1e7"
+    src="//local.adguard.org?ts=1754277471920&amp;name=AdGuard%20Assistant&amp;name=AdGuard%20Extra&amp;name=AdGuard%20Popup%20Blocker&amp;type=user-script"></script>
+  <link rel="icon" type="image/png"
+    href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTCnVFS5BsvwvE-33r5X8f1DTJ2zR_ZsXBGO2ViDddgHLnl0cb">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      /* Gorizontal scrollni oldini olish */
+    }
+
+    /* Gradient fon animatsiyasi */
+    body::before {
+      content: '';
+      position: fixed;
+      /* Butun sahifani qoplashi uchun */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      animation: backgroundGradientShift 25s ease-in-out infinite;
+      /* Silliq va uzoqroq animatsiya */
+      opacity: 0.9;
+      /* Fonning shaffofligi */
+    }
+
+    @keyframes backgroundGradientShift {
+      0% {
+        background: linear-gradient(135deg, #ffffff, #ffffff);
+      }
+
+      /* Gold va Light Salmon */
+      25% {
+        background: linear-gradient(135deg, #ffffff, #ffffff);
+      }
+
+      /* Pale Green va Cornflower Blue */
+      50% {
+        background: linear-gradient(135deg, #ffffff, #ffffff);
+      }
+
+      /* Medium Orchid va Turquoise */
+      75% {
+        background: linear-gradient(135deg, #ffffff, #ffffff);
+      }
+
+      /* Hot Pink va Sky Blue */
+      100% {
+        background: linear-gradient(135deg, #ffffff, #ffffff);
+      }
+    }
+
+    /* Fon darhol oq bo‘lishi uchun animation ishlatilmaydi */
+    body {
+      background: linear-gradient(135deg, #ffffff, #ffffff);
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+    }
+
+
+    /* Navbar Styling */
+    nav.navbar {
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      /* Kuchliroq soya */
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.98), rgba(245, 245, 245, 0.98)) !important;
+      /* Gradient fon */
+      backdrop-filter: blur(12px);
+      /* Yanada kuchliroq blur */
+      z-index: 1000;
+      padding: 1rem 0;
+      border-bottom-left-radius: 15px;
+      /* Pastki burchaklarni yumaloqroq qilish */
+      border-bottom-right-radius: 15px;
+    }
+
+    nav .navbar-brand img {
+      width: 130px;
+      transition: transform 0.3s ease;
+    }
+
+    nav .navbar-brand img:hover {
+      transform: scale(1.05);
+    }
+
+    nav .nav-link {
+      font-weight: 600;
+      color: #34495e;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      /* Yaxshiroq animatsiya timing funksiyasi */
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+      /* Kontentni tashqariga chiqishini oldini olish */
+    }
+
+    nav .nav-link::before {
+      /* Hover effekti uchun psevdo-element */
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 123, 255, 0.1);
+      /* Yengil ko'k fon */
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      z-index: -1;
+    }
+
+    nav .nav-link:hover::before {
+      left: 0;
+    }
+
+    nav .nav-link:hover {
+      color: #007bff;
+      transform: translateY(-3px);
+    }
+
+    nav .nav-link.active {
+      color: #007bff;
+      background-color: #e6f2ff;
+      font-weight: 700;
+    }
+
+    nav .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 5px;
+      transform: translateX(-50%);
+      width: 30px;
+      /* Uzunroq chiziq */
+      height: 3px;
+      background-color: #007bff;
+      border-radius: 2px;
+    }
+
+    /* Navbar Kirish/Ro'yxatdan o'tish tugmalari */
+    nav .btn {
+      font-weight: 600;
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    nav .btn-outline-primary {
+      color: #007bff;
+      border-color: #007bff;
+      background-color: transparent;
+    }
+
+    nav .btn-outline-primary:hover {
+      background-color: #007bff;
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    nav .btn-primary {
+      background: linear-gradient(45deg, #007bff, #0056b3);
+      border: none;
+      color: #fff;
+    }
+
+    nav .btn-primary:hover {
+      background: linear-gradient(45deg, #0056b3, #003f7f);
+      color: #fff;
+      box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Header (Banner) Styling */
+    header {
+      background: linear-gradient(45deg, #007bff, #0056b3);
+      /* Dinamik gradient */
+      padding: 7rem 0;
+      /* Kattaroq padding */
+      margin-bottom: 3rem;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      /* Kuchliroq soya */
+      border-bottom-left-radius: 70px;
+      /* Yanada yumaloq burchaklar */
+      border-bottom-right-radius: 70px;
+      position: relative;
+      overflow: hidden;
+      /* Ichidagi animatsiyalarning tashqariga chiqishini oldini olish */
+
+      /* Header foni uchun animatsiya */
+      animation: headerBackgroundShift 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes headerBackgroundShift {
+      0% {
+        background: linear-gradient(45deg, #007bff, #0056b3);
+      }
+
+      33% {
+        background: linear-gradient(45deg, #3947ff, #3247ff);
+      }
+
+      /* Yashilroq gradient */
+      66% {
+        background: linear-gradient(45deg, #2925ff, #5d22ff);
+      }
+
+      /* Sariqroq gradient */
+      100% {
+        background: linear-gradient(45deg, #007bff, #0056b3);
+      }
+    }
+
+    header h1 {
+      font-size: 3.8rem;
+      /* Juda katta sarlavha */
+      font-weight: 800;
+      /* Juda qalin */
+      text-shadow: 3px 3px 7px rgba(0, 0, 0, 0.4);
+      /* Kuchliroq soya */
+      margin-bottom: 1.5rem;
+    }
+
+    header p.lead {
+      font-size: 1.3rem;
+      /* Kichik matnni kattalashtirdim */
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    header .btn {
+      background-color: #fff;
+      color: #007bff;
+      font-weight: 700;
+      padding: 1rem 2.8rem;
+      /* Kattaroq padding */
+      border-radius: 50px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      /* Kuchliroq soya */
+      transition: all 0.3s ease;
+    }
+
+    header .btn:hover {
+      background-color: #ffffff;
+      transform: translateY(-5px) scale(1.03);
+      /* Yanada kuchli lift va kattalashish */
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    /* Section Sarlavhalari */
+    .section-heading {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #2c3e50;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-heading::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -10px;
+      /* Sarlavha ostida */
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background-color: #007bff;
+      border-radius: 2px;
+    }
+
+    /* Ish Kartalari */
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      background-color: #fff;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      /* Kuchliroq lift */
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+      /* Kuchliroq soya */
+    }
+
+    .card-img-custom {
+      width: 150px;
+      height: auto;
+      object-fit: contain;
+      padding: 10px;
+      /* Rasm ichidagi padding */
+      border-radius: 15px;
+      /* Rasm burchaklari */
+    }
+
+    .card-body h5 {
+      font-weight: 700;
+      color: #34495e;
+    }
+
+    .card-body p {
+      color: #7f8c8d;
+    }
+
+    .card .btn-primary {
+      background: linear-gradient(45deg, #007bff, #0056b3);
+      border: none;
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    }
+
+    .card .btn-primary:hover {
+      background: linear-gradient(45deg, #0056b3, #003f7f);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+    }
+
+    /* Kategoriya tugmalari */
+    #category-buttons .btn {
+      font-weight: 600;
+      padding: 0.7rem 1.5rem;
+      border-radius: 50px;
+      border: 2px solid #007bff;
+      color: #007bff;
+      background-color: transparent;
+      transition: all 0.3s ease;
+    }
+
+    #category-buttons .btn:hover,
+    #category-buttons .btn.active {
+      background: linear-gradient(45deg, #007bff, #0056b3);
+      color: #fff;
+      box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+      border-color: #007bff;
+      /* Hoverda ham chegara rangi saqlansin */
+      transform: translateY(-2px);
+    }
+
+    /* Dinamik ishlar ro'yxati */
+    #job-list .card {
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      border-left: 5px solid #007bff;
+    }
+
+    #job-list .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    }
+
+
+    /* Ish beruvchi seksiyasi */
+    .employer-section {
+      background: linear-gradient(90deg, #f7f9fc, #ffffff);
+      /* Ochroq gradient fon */
+      border-radius: 20px;
+      padding: 4rem 2rem;
+      margin-top: 5rem;
+      margin-bottom: 5rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .employer-section h3 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+
+    .employer-section p {
+      font-size: 1.1rem;
+      color: #555;
+      margin-bottom: 1.5rem;
+    }
+
+    .employer-section .btn-success {
+      background: linear-gradient(45deg, #28a745, #218838);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      box-shadow: 0 6px 15px rgba(40, 167, 69, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .employer-section .btn-success:hover {
+      background: linear-gradient(45deg, #218838, #1e7e34);
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 10px 20px rgba(40, 167, 69, 0.6);
+    }
+
+
+    /* Footer Styling */
+    footer {
+      background: linear-gradient(90deg, #2c3e50, #34495e);
+      /* To'q rangli gradient */
+      color: #ecf0f1;
+      padding: 50px 0;
+      margin-top: auto;
+      border-top-left-radius: 30px;
+      /* Yuqori burchaklar */
+      border-top-right-radius: 30px;
+      box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    footer h5,
+    footer h6 {
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    footer p {
+      color: #bdc3c7;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: #aeb6bf;
+      text-decoration: none;
+      transition: color 0.3s ease, transform 0.3s ease;
+      display: inline-block;
+      /* Ikonkalar bilan yonma-yon */
+      margin-bottom: 10px;
+    }
+
+    footer a:hover {
+      color: #007bff;
+      text-decoration: underline;
+      transform: translateX(5px);
+    }
+
+    footer .social-icons a {
+      display: inline-block;
+      margin-right: 20px;
+      font-size: 1.8rem;
+      /* Kattaroq ikonka */
+      color: #ffffff;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    footer .social-icons a:hover {
+      color: #007bff;
+      transform: translateY(-5px) scale(1.1);
+      /* Kuchliroq effekt */
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      nav .navbar-nav {
+        text-align: center;
+        margin-top: 1rem;
+      }
+
+      nav .nav-link {
+        padding: 0.5rem;
+      }
+
+      header h1 {
+        font-size: 2.5rem;
+      }
+
+      .section-heading {
+        font-size: 2rem;
+      }
+
+      .card-img-custom {
+        width: 100px;
+      }
+
+      .container.d-flex.flex-column.flex-md-row {
+        flex-direction: column !important;
+      }
+
+      .employer-section {
+        padding: 2.5rem 1.5rem;
+      }
+
+      footer .container {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      footer>div {
+        margin-bottom: 30px;
+      }
+
+      footer .social-icons {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 5rem 0;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      header p.lead {
+        font-size: 1.1rem;
+      }
+
+      .section-heading {
+        font-size: 1.8rem;
+      }
+
+      .card-body h5 {
+        font-size: 1.2rem;
+      }
+
+      .card-body p {
+        font-size: 0.9rem;
+      }
+
+      .card .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+      }
+
+      #category-buttons .btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+
+  <script>
+    // Ranglar palitrasi - yanada yorqin va uyg'un
+    const colors = ["#FFD700", "#98FB98", "#BA55D3", "#FF69B4", "#FFA07A", "#6495ED", "#40E0D0", "#87CEEB"];
+    let index = 0;
+
+    setInterval(() => {
+      document.body.style.backgroundColor = colors[index];
+      index = (index + 1) % colors.length;
+    }, 3000); // Har 3 soniyada o'zgaradi
+
+    function filterCategory(category) {
+      const list = document.getElementById('job-list');
+      list.innerHTML = ''; // Avvalgi ishlarni tozalash
+
+      // Kategoriya tugmalarini faollashtirish/o'chirish
+      document.querySelectorAll('#category-buttons .btn').forEach(btn => {
+        if (btn.textContent.includes(category)) { // Matn orqali tekshirish
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      if (category === 'Barcha') {
+        // Barcha kategoriyalar bo'yicha ishlarni birlashtirish
+        let allJobs = [];
+        for (const cat in jobData) {
+          allJobs = allJobs.concat(jobData[cat]);
+        }
+        displayJobs(allJobs);
+      } else if (jobData[category]) {
+        displayJobs(jobData[category]);
+      }
+    }
+
+    function displayJobs(jobs) {
+      const list = document.getElementById('job-list');
+      list.innerHTML = ''; // Avvalgi ishlarni tozalash
+
+      if (jobs.length === 0) {
+        list.innerHTML = `<p class="text-center text-muted fs-4 mt-5">Bu kategoriyada hozircha ish e'lonlari mavjud emas.</p>`;
+        return;
+      }
+
+      jobs.forEach(job => {
+        const card = document.createElement('div');
+        card.className = 'card mb-3 animate__animated animate__fadeInUp'; /* Animatsiya qo'shildi */
+        card.innerHTML = `
+            <div class="card-body">
+              <h5 class="card-title">${job.title}</h5>
+              <p class="card-text">${job.company} - ${job.location}</p>
+              <a href="#" class="btn btn-outline-primary">Ko‘rish <i class="fas fa-arrow-right ms-2"></i></a>
+            </div>
+          `;
+        list.appendChild(card);
+      });
+    }
+
+    // Ish ma'lumotlari obyekti (global)
+    const jobData = {
+      "IT": [
+        { title: "Frontend Developer", company: "TechSoft", location: "Toshkent" },
+        { title: "Fullstack Developer", company: "WebStar", location: "Andijon" },
+        { title: "DevOps Engineer", company: "CloudNet", location: "Farg'ona" }
+      ],
+      "Ta'lim": [
+        { title: "Ingliz tili o'qituvchisi", company: "EduLine", location: "Namangan" },
+        { title: "Matematika o'qituvchisi", company: "Smart Kids", location: "Samarqand" }
+      ],
+      "Moliya": [
+        { title: "Buxgalter", company: "FinanceX", location: "Buxoro" },
+        { title: "Moliyaviy tahlilchi", company: "InvestPro", location: "Toshkent" }
+      ],
+      "Tibbiyot": [
+        { title: "Shifokor terapevt", company: "MedPlus", location: "Samarqand" },
+        { title: "Hamshira", company: "HealthyLife Clinic", location: "Urganch" }
+      ],
+      "Xizmatlar": [
+        { title: "Sartarosh", company: "BeautyPro", location: "Toshkent" },
+        { title: "Avtomobil yuvuvchi", company: "CleanCar", location: "Qarshi" }
+      ]
+    };
+
+    // Sahifa yuklanganda "IT" kategoriyasini avtomatik yuklash
+    document.addEventListener('DOMContentLoaded', () => {
+      filterCategory('IT');
+    });
+  </script>
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <img src="https://assets.tunnus.almamedia.fi/images/jobly/logo.png" alt="Jobly">
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Bosh sahifa</a></li>
+          <li class="nav-item"><a class="nav-link" href="jobs.html">Ishlar</a></li>
+          <li class="nav-item"><a class="nav-link" href="add-job.html">Ish e’lonlari</a></li>
+          <li class="nav-item"><a class="nav-link" href="edit-profile.html">Profil</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">Biz haqimizda</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Bog‘lanish</a></li>
+          <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-outline-primary" href="login.html"><i
+                class="fas fa-user-plus me-2"></i>Ro‘yxatdan o‘tish</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0"><a class="btn btn-primary" href="#"><i
+                class="fas fa-sign-in-alt me-2"></i>Kirish</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="text-white text-center py-5">
+    <div class="container">
+      <h1 class="display-5 animate__animated animate__fadeInDown">Sizga mos ish toping va ariza yuboring</h1>
+      <p class="lead mt-3 animate__animated animate__fadeInUp">Minglab kompaniyalar Jobly orqali o'z xodimlarini
+        topishmoqda. Bugun siz ham qo'shiling!</p>
+      <a href="jobs.html" class="btn btn-light mt-4 animate__animated animate__zoomIn">Ishlarni ko‘rish <i
+          class="fas fa-arrow-right ms-2"></i></a>
+    </div>
+  </header>
+
+  <main class="flex-grow-1">
+    <div class="container d-flex flex-column flex-md-row justify-content-evenly gap-4 mt-5">
+      <section class="w-100">
+        <h2 class="section-heading">Eng yangi ish e’lonlari</h2>
+        <div class="card flex-md-row align-items-center p-3">
+          <img src="https://assets.tunnus.almamedia.fi/images/jobly/logo.png" class="card-img-custom me-3"
+            alt="TechSoft Logo">
+          <div class="card-body">
+            <h5 class="card-title">Frontend Developer</h5>
+            <p class="card-text">TechSoft - Toshkent <br> <small class="text-muted">E'lon qilingan: 2025-07-25</small>
+            </p>
+            <a href="./jobs.html" class="btn btn-primary">Ko‘rish <i class="fas fa-external-link-alt ms-2"></i></a>
+          </div>
+        </div>
+      </section>
+      <section class="w-100">
+        <h2 class="section-heading">Ish e’lonini joylashtiring</h2>
+        <div class="card flex-md-row align-items-center p-3">
+          <img src="https://assets.tunnus.almamedia.fi/images/jobly/logo.png" class="card-img-custom me-3"
+            alt="Jobly Logo">
+          <div class="card-body">
+            <h5 class="card-title">Kompaniyangiz uchun xodim izlayapsizmi?</h5>
+            <p class="card-text">Jobly orqali o'z ish o'rningizni joylashtiring va eng yaxshi nomzodlarni toping!</p>
+            <a href="add-job.html" class="btn btn-primary">E’lon qo‘shish <i class="fas fa-plus-circle ms-2"></i></a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="container my-5 text-center">
+      <h3 class="section-heading">Kategoriya bo‘yicha qidiruv</h3>
+      <div id="category-buttons" class="d-flex justify-content-center flex-wrap gap-3 mt-4">
+        <button class="btn btn-outline-primary" onclick="filterCategory('IT')">IT <i
+            class="fas fa-laptop-code ms-2"></i></button>
+        <button class="btn btn-outline-primary" onclick="filterCategory('Ta\'lim')">Ta’lim <i
+            class="fas fa-chalkboard-teacher ms-2"></i></button>
+        <button class="btn btn-outline-primary" onclick="filterCategory('Moliya')">Moliya <i
+            class="fas fa-chart-line ms-2"></i></button>
+        <button class="btn btn-outline-primary" onclick="filterCategory('Tibbiyot')">Tibbiyot <i
+            class="fas fa-stethoscope ms-2"></i></button>
+        <button class="btn btn-outline-primary" onclick="filterCategory('Xizmatlar')">Xizmatlar <i
+            class="fas fa-handshake ms-2"></i></button>
+        <button class="btn btn-outline-primary" onclick="filterCategory('Barcha')">Barchasi <i
+            class="fas fa-globe ms-2"></i></button>
+      </div>
+    </div>
+
+    <div id="job-list" class="container mt-4">
+    </div>
+
+    <section class="container text-center employer-section">
+      <h3>Ish beruvchimisiz?</h3>
+      <p>Bo‘sh ish o‘rningizni joylashtiring va Jobly orqali eng yaxshi nomzodlarni toping!</p>
+      <a href="edit-job.html" class="btn btn-success"><i class="fas fa-briefcase me-2"></i>Ish joyini qo‘shish</a>
+    </section>
+  </main>
+
+  <footer class="mt-auto">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4 mb-md-0">
+          <h5>Jobly</h5>
+          <p class="text-white-50">Sizning orzuingizdagi ishni topishda yordam beramiz.</p>
+          <p class="text-white-50">&copy; 2025 Jobly. Barcha huquqlar himoyalangan.</p>
+        </div>
+        <div class="col-md-4 mb-4 mb-md-0">
+          <h6>Bo‘limlar</h6>
+          <ul class="list-unstyled">
+            <li><a href="index.html">Bosh sahifa</a></li>
+            <li><a href="jobs.html">Ishlar</a></li>
+            <li><a href="about.html">Biz haqimizda</a></li>
+            <li><a href="contact.html">Bog‘lanish</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h6>Biz bilan bog‘laning</h6>
+          <ul class="list-unstyled">
+            <li><a href="mailto:info@jobly.uz"><i class="fas fa-envelope me-2"></i> info@jobly.uz</a></li>
+            <li><a href="tel:+998901234567"><i class="fas fa-phone me-2"></i> +998 90 123 45 67</a></li>
+            <li><a href="https://t.me/joblyuz" target="_blank"><i class="fab fa-telegram me-2"></i> Telegram</a></li>
+          </ul>
+          <div class="social-icons mt-3">
+            <a href="https://t.me/joblyuz" target="_blank" title="Telegram"><i class="fab fa-telegram"></i></a>
+            <a href="https://www.instagram.com/joblyuz" target="_blank" title="Instagram"><i
+                class="fab fa-instagram"></i></a>
+            <a href="#" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mening Profilim</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffffff, #ffffff);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #222;
+      margin-bottom: 30px;
+      position: relative;
+    }
+
+    h1::after {
+      content: "";
+      display: block;
+      width: 50%;
+      height: 3px;
+      background: #007bff;
+      margin: 5px auto 0;
+      border-radius: 2px;
+    }
+
+    .profile-wrapper {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .profile-card img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 15px;
+    }
+
+    .profile-card h2 {
+      text-align: center;
+      font-size: 20px;
+      margin: 0;
+    }
+
+    .profile-card p {
+      text-align: center;
+      color: #555;
+      margin: 5px 0 15px;
+    }
+
+    .profile-card button {
+      display: block;
+      margin: 0 auto;
+      padding: 10px 20px;
+      border: 1px solid #007bff;
+      background: none;
+      border-radius: 8px;
+      color: #007bff;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .profile-card button:hover {
+      background: #007bff;
+      color: #fff;
+    }
+
+    .info-card h3 {
+      font-size: 18px;
+      margin-top: 0;
+      text-align: center;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .info-card h3::after {
+      content: "";
+      display: block;
+      width: 40%;
+      height: 2px;
+      background: #007bff;
+      margin: 5px auto 0;
+      border-radius: 2px;
+    }
+
+    .info-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .info-card ul li {
+      margin-bottom: 12px;
+      font-size: 14px;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-card ul li a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .info-card ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .resume-btn {
+      border: 1px solid #007bff;
+      background: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .resume-btn:hover {
+      background: #007bff;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Mening Profilim</h1>
+  <div class="profile-wrapper">
+    <!-- Profil Card -->
+    <div class="card profile-card">
+      <img src="https://via.placeholder.com/100" alt="Foydalanuvchi Profil Rasm">
+      <h2>Jobly Professional</h2>
+      <p>jobly.pro@example.com</p>
+      <button>Profilni tahrirlash</button>
+    </div>
+
+    <!-- Shaxsiy ma'lumotlar Card -->
+    <div class="card info-card">
+      <h3>Shaxsiy ma'lumotlar</h3>
+      <ul>
+        <li>📞 Telefon: +998 99 321 12 00</li>
+        <li>📍 Manzil: navaiy, O'zbekiston, 100000</li>
+        <li>💼 Mutaxassislik: Web Dasturchi (Full-stack)</li>
+        <li>📄 Rezyume: <button class="resume-btn">Yuklab olish</button></li>
+        <li>🌐 Veb-sayt: <a href="https://www.example.com">www.example.com</a></li>
+        <li>🔗 LinkedIn: <a href="https://linkedin.com/in/yourprofile">linkedin.com/in/yourprofile</a></li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>
